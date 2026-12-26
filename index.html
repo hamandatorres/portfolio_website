@@ -2,113 +2,114 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="stylesheet" type="text/css" href="index.css" />
-		<script src="portfolio.js" defer></script>
-		<title>Carlos A Chavez Perez - Portfolio!</title>
+		<title>Carlos A. Chavez</title>
 		<meta
 			name="description"
 			content="Carlos A Chavez - general management experience, a clean driving record, and fluent in English and Spanish"
 		/>
+		<link rel="stylesheet" href="styles.css" />
 	</head>
 	<body>
-		<!-- Header section with profile image and name -->
-		<header class="intro-box">
+		<header class="site-header">
 			<img
 				src="profile.jpg"
 				alt="Portrait of Carlos Chavez"
-				class="intro-image"
+				class="photo"
+				width="800"
+				height="800"
 			/>
-			<div class="intro-container">
-				<h1 class="name">Carlos Chavez</h1>
+			<div>
+				<h1>Carlos Chavez</h1>
+				<nav aria-label="Main">
+					<a href="index.html" aria-current="page">Home</a>
+					<a href="about.html">About</a>
+					<a href="#contact">Contact</a>
+				</nav>
 			</div>
 		</header>
-		<!-- Main content area -->
-		<main>
-			<!-- About Me Section -->
-			<section class="about-link-section">
-				<div class="about-link-container">
-					<a href="about.html" class="about-link">
-						<span class="about-link-text">About Me</span>
-						<span class="about-link-arrow">→</span>
-					</a>
-				</div>
-			</section>
 
-			<!-- Resume section -->
-			<section class="resume-box" id="resume">
-				<h2>Resume</h2>
-				<p class="resume-summary">
-					General manager with 10+ years of experience leading teams and running daily
-					operations in food service, retail and healthcare. Skilled at hiring and
-					training staff, managing inventory and purchasing, controlling costs, and
-					using sales and P&amp;L reports to make decisions. Bilingual (English/Spanish)
-					and quick to learn new technology.
-				</p>
-				<a href="Carlos-Chavez-Resume.pdf" class="resume-download" download>Download PDF</a>
+		<main>
+			<section id="resume">
+				<div class="section-heading">
+					<h2>Resume</h2>
+					<a href="Carlos-Chavez-Resume.pdf" class="download" download>Download PDF</a>
+				</div>
+				<p>General manager with 10+ years of experience leading teams and running daily operations in food service, retail and healthcare. Skilled at hiring and training staff, managing inventory and purchasing, controlling costs, and using sales and P&amp;L reports to make decisions. Bilingual (English/Spanish) and quick to learn new technology.</p>
 
 				<h3>Experience</h3>
 				<article class="job">
-					<h4>General Manager</h4>
-					<p class="job-meta">Domino's Pizza, Russellville, AR</p>
-					<p class="job-dates">October 2026 – Present</p>
-					<ul>
-						<li>Lead all daily store operations, including staffing, inventory, product quality and customer service.</li>
-						<li>Hire, interview and train team members; wrote training documents and duty lists for shift managers.</li>
-						<li>Review daily and weekly food cost, labor and P&amp;L reports and adjust staffing and orders to control costs.</li>
-						<li>Run inventory counts and forecast dough and food orders from sales trends.</li>
-					</ul>
+					<p class="job-dates">Oct 2026 – Present</p>
+					<div>
+						<h4>General Manager</h4>
+						<p class="job-place">Domino's Pizza, Russellville, AR</p>
+						<ul>
+							<li>Lead all daily store operations, including staffing, inventory, product quality and customer service.</li>
+							<li>Hire, interview and train team members; wrote training documents and duty lists for shift managers.</li>
+							<li>Review daily and weekly food cost, labor and P&amp;L reports and adjust staffing and orders to control costs.</li>
+							<li>Run inventory counts and forecast dough and food orders from sales trends.</li>
+						</ul>
+					</div>
 				</article>
 				<article class="job">
-					<h4>Delivery Driver / Shift Manager</h4>
-					<p class="job-meta">Domino's Pizza, Russellville, AR</p>
-					<p class="job-dates">March 2026 – October 2026</p>
+					<p class="job-dates">Mar 2026 – Oct 2026</p>
+					<div>
+						<h4>Delivery Driver / Shift Manager</h4>
+						<p class="job-place">Domino's Pizza, Russellville, AR</p>
+					</div>
 				</article>
 				<article class="job">
-					<h4>General Manager</h4>
-					<p class="job-meta">Khayfer Liquidation, Russellville, AR</p>
-					<p class="job-dates">March 2026 – September 2026</p>
-					<ul>
-						<li>Oversaw daily operations of a liquidation retail store.</li>
-						<li>Tracked daily card (Square) and cash sales and kept sales records up to date.</li>
-					</ul>
+					<p class="job-dates">Mar 2026 – Sep 2026</p>
+					<div>
+						<h4>General Manager</h4>
+						<p class="job-place">Khayfer Liquidation, Russellville, AR</p>
+						<ul>
+							<li>Oversaw daily operations of a liquidation retail store.</li>
+							<li>Tracked daily card (Square) and cash sales and kept sales records up to date.</li>
+						</ul>
+					</div>
 				</article>
 				<article class="job">
-					<h4>Driver / Assistant Manager / General Manager</h4>
-					<p class="job-meta">Domino's Pizza, St. George, UT</p>
-					<p class="job-dates">April 2016 – February 2026</p>
-					<ul>
-						<li>Grew weekly sales 20% year over year during the COVID-19 pandemic through strong operational management.</li>
-						<li>Hired, trained and onboarded team members; promoted and developed new managers.</li>
-						<li>Managed inventory and placed food orders based on sales projections and special events.</li>
-						<li>Maintained food safety and quality standards; received and stored deliveries using FIFO practices.</li>
-					</ul>
+					<p class="job-dates">Apr 2016 – Feb 2026</p>
+					<div>
+						<h4>Driver / Assistant Manager / General Manager</h4>
+						<p class="job-place">Domino's Pizza, St. George, UT</p>
+						<ul>
+							<li>Grew weekly sales 20% year over year during the COVID-19 pandemic through strong operational management.</li>
+							<li>Hired, trained and onboarded team members; promoted and developed new managers.</li>
+							<li>Managed inventory and placed food orders based on sales projections and special events.</li>
+							<li>Maintained food safety and quality standards; received and stored deliveries using FIFO practices.</li>
+						</ul>
+					</div>
 				</article>
 				<article class="job">
-					<h4>Nutrition Procurement Specialist</h4>
-					<p class="job-meta">Intermountain Healthcare, St. George, UT</p>
-					<p class="job-dates">April 2025 – February 2026</p>
-					<ul>
-						<li>Purchased nutrition supplies for a large healthcare facility, keeping inventory accurate and waste low.</li>
-						<li>Inspected incoming deliveries for quality, accuracy and compliance with healthcare food safety standards.</li>
-						<li>Coordinated with clinical and culinary staff to meet patient nutrition needs in a high-volume environment.</li>
-						<li>Kept procurement logs and documentation in line with hospital and state regulations.</li>
-					</ul>
+					<p class="job-dates">Apr 2025 – Feb 2026</p>
+					<div>
+						<h4>Nutrition Procurement Specialist</h4>
+						<p class="job-place">Intermountain Healthcare, St. George, UT</p>
+						<ul>
+							<li>Purchased nutrition supplies for a large healthcare facility, keeping inventory accurate and waste low.</li>
+							<li>Inspected incoming deliveries for quality, accuracy and compliance with healthcare food safety standards.</li>
+							<li>Coordinated with clinical and culinary staff to meet patient nutrition needs in a high-volume environment.</li>
+							<li>Kept procurement logs and documentation in line with hospital and state regulations.</li>
+						</ul>
+					</div>
 				</article>
 				<article class="job">
-					<h4>Driver / Assistant Manager / General Manager</h4>
-					<p class="job-meta">Pizza Hut, American Fork, UT</p>
-					<p class="job-dates">February 2013 – February 2016</p>
-					<ul>
-						<li>Oversaw inventory, staff schedules and delivery operations to keep the store efficient and control labor costs.</li>
-						<li>Hired and onboarded team members; kept accurate employee records per company and state rules.</li>
-						<li>Led the team through goal setting, performance reviews and recognition.</li>
-					</ul>
+					<p class="job-dates">Feb 2013 – Feb 2016</p>
+					<div>
+						<h4>Driver / Assistant Manager / General Manager</h4>
+						<p class="job-place">Pizza Hut, American Fork, UT</p>
+						<ul>
+							<li>Oversaw inventory, staff schedules and delivery operations to keep the store efficient and control labor costs.</li>
+							<li>Hired and onboarded team members; kept accurate employee records per company and state rules.</li>
+							<li>Led the team through goal setting, performance reviews and recognition.</li>
+						</ul>
+					</div>
 				</article>
 
 				<h3>Skills</h3>
-				<ul class="resume-list">
+				<ul class="details">
 					<li><strong>Leadership:</strong> Hiring and interviewing, training and onboarding, coaching and performance reviews, scheduling</li>
 					<li><strong>Operations:</strong> Inventory control (FIFO), purchasing and order forecasting, quality control, safety and sanitation</li>
 					<li><strong>Business:</strong> P&amp;L review, food and labor cost control, sales tracking and reporting, recordkeeping and compliance</li>
@@ -116,7 +117,7 @@
 				</ul>
 
 				<h3>Education &amp; Certifications</h3>
-				<ul class="resume-list">
+				<ul class="details">
 					<li>Devmountain (web development)</li>
 					<li>Contra Costa Community College</li>
 					<li>De Anza High School</li>
@@ -124,36 +125,26 @@
 				</ul>
 			</section>
 
-			<!-- Contact information section -->
-			<section class="contact-box">
-				<h2>Contact Me</h2>
-
-				<div class="contact-info">
-					<div class="contact-item">
-						<strong>Email:</strong>
-						<a href="mailto:carlos.chavez.perez@hotmail.com"
-							>carlos.chavez.perez@hotmail.com</a
-						>
-					</div>
-
-					<div class="contact-item">
-						<strong>LinkedIn:</strong>
+			<section id="contact">
+				<h2>Contact</h2>
+				<ul class="details">
+					<li>
+						<a href="mailto:carlos.chavez.perez@hotmail.com">carlos.chavez.perez@hotmail.com</a>
+					</li>
+					<li>
 						<a
 							href="https://www.linkedin.com/in/carlos-chavez-perez-141926208"
 							target="_blank"
 							rel="noopener noreferrer"
+							>LinkedIn</a
 						>
-							LinkedIn Profile
-						</a>
-					</div>
-				</div>
+					</li>
+				</ul>
 			</section>
 		</main>
 
-		<!-- Footer for additional semantic structure -->
 		<footer>
-			<p>&copy; 2026 Carlos A Chavez. All rights reserved.</p>
+			<p>&copy; 2026 Carlos A. Chavez</p>
 		</footer>
-
 	</body>
 </html>

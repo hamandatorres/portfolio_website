@@ -1,0 +1,219 @@
+:root {
+	color-scheme: light dark;
+	--bg: #fbfbfa;
+	--text: #1f1f1e;
+	--muted: #63625e;
+	--line: #e3e2de;
+	--link: #1f5f99;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #161616;
+		--text: #ececea;
+		--muted: #a3a29d;
+		--line: #30302e;
+		--link: #8dbde8;
+	}
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	max-width: 50rem;
+	margin: 0 auto;
+	padding: 2.5rem 1.25rem 1.5rem;
+	background: var(--bg);
+	color: var(--text);
+	font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+	color: var(--link);
+	text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+	outline: 2px solid var(--link);
+	outline-offset: 3px;
+}
+
+/* Header */
+.site-header {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+}
+
+.photo {
+	display: block;
+	width: 7rem;
+	height: 7rem;
+	object-fit: cover;
+}
+
+h1 {
+	font-size: 1.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+nav {
+	display: flex;
+	gap: 1.25rem;
+	margin-top: 0.25rem;
+}
+
+nav a {
+	padding: 0.35rem 0;
+	color: var(--muted);
+	text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+	color: var(--text);
+	text-decoration: underline;
+}
+
+/* Sections */
+section {
+	margin-top: 1.75rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+
+h2 {
+	margin-bottom: 0.5rem;
+	font-size: 1.2rem;
+	font-weight: 600;
+}
+
+h3 {
+	margin: 1.5rem 0 0.6rem;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+ul {
+	list-style: none;
+}
+
+/* Resume */
+.section-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.job {
+	display: grid;
+	grid-template-columns: 9.5rem 1fr;
+	column-gap: 1.25rem;
+}
+
+.job + .job {
+	margin-top: 1rem;
+}
+
+.job-dates {
+	white-space: nowrap;
+	color: var(--muted);
+	font-size: 0.875rem;
+	line-height: 1.771; /* lines up with the job title */
+}
+
+.job h4 {
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.job-place {
+	color: var(--muted);
+}
+
+.job ul {
+	margin-top: 0.25rem;
+	padding-left: 1.1rem;
+	list-style: disc;
+}
+
+.job li::marker {
+	color: var(--muted);
+}
+
+.details strong {
+	font-weight: 600;
+}
+
+.details li + li {
+	margin-top: 0.25rem;
+}
+
+/* About page: plain text sections without divider lines */
+.about section {
+	margin-top: 1.5rem;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.about section:first-child {
+	margin-top: 1.75rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+
+footer {
+	margin-top: 2rem;
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+
+/* Slightly smaller text where there is room for longer lines */
+@media (min-width: 720px) {
+	body {
+		font-size: 0.9375rem;
+		line-height: 1.5;
+	}
+
+	.job h4,
+	h3 {
+		font-size: 0.9375rem;
+	}
+
+	.job-dates {
+		line-height: 1.607;
+	}
+}
+
+@media (max-width: 520px) {
+	body {
+		padding-top: 1.5rem;
+	}
+
+	.photo {
+		width: 5.5rem;
+		height: 5.5rem;
+	}
+
+	h1 {
+		font-size: 1.5rem;
+	}
+
+	.job {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media print {
+	nav,
+	.download {
+		display: none;
+	}
+}
