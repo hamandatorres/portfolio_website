@@ -341,6 +341,93 @@ section {
 	font-weight: 600;
 }
 
+/* Resume Section */
+.resume-box {
+	background: var(--bg-card);
+	border-radius: var(--radius-xl);
+	padding: 2.5rem;
+	box-shadow: var(--shadow-medium);
+	border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.resume-box h2 {
+	margin-bottom: 1.5rem;
+	font-size: 2rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.resume-box h3 {
+	margin: 2.5rem 0 1.25rem;
+	font-size: 1.35rem;
+	font-weight: 600;
+}
+
+.resume-summary,
+.resume-list,
+.job ul {
+	color: var(--text-secondary);
+	line-height: 1.7;
+}
+
+.resume-download {
+	display: inline-block;
+	margin-top: 1.5rem;
+	padding: 0.75rem 1.5rem;
+	border: 1px solid var(--accent-blue);
+	border-radius: var(--radius-md);
+	color: var(--text-primary);
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 0.3s ease;
+}
+
+.resume-download:hover {
+	background-color: rgba(74, 144, 226, 0.15);
+}
+
+.resume-download:focus-visible {
+	outline: 2px solid var(--accent-blue);
+	outline-offset: 2px;
+}
+
+.job + .job {
+	margin-top: 1.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.job h4 {
+	font-size: 1.1rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.job-meta {
+	color: var(--text-secondary);
+}
+
+.job-dates {
+	color: var(--text-secondary);
+	font-size: 0.95rem;
+}
+
+.job ul {
+	margin-top: 0.75rem;
+	padding-left: 1.25rem;
+}
+
+.resume-list {
+	display: grid;
+	gap: 0.5rem;
+	list-style: none;
+}
+
+.resume-list strong {
+	color: var(--accent-teal);
+	font-weight: 600;
+}
+
 /* Contact Section */
 .contact-box {
 	background: var(--bg-card);
@@ -431,6 +518,7 @@ footer {
 	}
 
 	.bio-box,
+	.resume-box,
 	.contact-box {
 		padding: 1.5rem;
 		margin-bottom: 2rem;
@@ -457,6 +545,7 @@ footer {
 	}
 
 	.bio-box,
+	.resume-box,
 	.contact-box {
 		padding: 1rem;
 	}
@@ -506,9 +595,22 @@ footer {
 
 	.intro-box,
 	.bio-box,
+	.resume-box,
 	.contact-box {
 		background: white;
 		box-shadow: none;
 		border: 1px solid #ccc;
+	}
+
+	.resume-summary,
+	.resume-list,
+	.job ul,
+	.job-meta,
+	.job-dates {
+		color: black;
+	}
+
+	.resume-download {
+		display: none;
 	}
 }

@@ -9,6 +9,7 @@ Carlos Chavez's personal portfolio. Plain HTML, CSS and JavaScript, with no buil
 | `index.css` | Shared theme, plus home page styles |
 | `about.css` | About page layout |
 | `portfolio.js` | Home page animations and link effects |
+| `Carlos-Chavez-Resume.pdf` | Resume download, without a phone number because this repo is public |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## Preview locally
