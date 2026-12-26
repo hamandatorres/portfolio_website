@@ -2,21 +2,27 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>About Carlos A. Chavez</title>
+		<meta
+			name="description"
+			content="About Carlos A. Chavez - from restaurant general manager to full-stack web developer"
+		/>
+		<!-- Shared site theme first, then About page layout -->
+		<link rel="stylesheet" href="index.css" />
 		<link rel="stylesheet" href="about.css" />
-		<!-- Optional: reuse site styles -->
 	</head>
 	<body>
-		<header>
-			<h1>About Me</h1>
-			<nav>
+		<header class="about-header">
+			<nav class="about-nav" aria-label="Main">
 				<a href="/index.html">Home</a>
-				<a href="/about.html">About</a>
+				<a href="/about.html" aria-current="page">About</a>
 			</nav>
+			<h1 class="name">About Me</h1>
 		</header>
 
 		<main>
-			<section>
+			<section class="bio-box">
 				<h2>From Immigrant to Developer</h2>
 				<p>
 					I arrived in the U.S. at age 10 with my sister, speaking no English.
@@ -26,7 +32,7 @@
 				</p>
 			</section>
 
-			<section>
+			<section class="bio-box">
 				<h2>Leadership Through Service</h2>
 				<p>
 					My career in food service taught me invaluable lessons about
@@ -39,7 +45,7 @@
 				</p>
 			</section>
 
-			<section>
+			<section class="bio-box">
 				<h2>The Tech Transition</h2>
 				<p>
 					In 2021, I took the leap into web development through Dev Mountain's
@@ -50,7 +56,7 @@
 				</p>
 			</section>
 
-			<section>
+			<section class="bio-box">
 				<h2>Beyond Code</h2>
 				<p>
 					When I'm not building applications, you'll find me watching movies,
