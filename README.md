@@ -1,56 +1,46 @@
-# 🚀 GitHub Webhook Auto-Deployment — Carlos’s Setup
+# Portfolio website
 
-## Operations
+Carlos Chavez's personal portfolio. Plain HTML, CSS and JavaScript, with no build step.
 
-- Deployment workflow and troubleshooting: [DEPLOYMENT-WORKFLOW-RUNBOOK.md](DEPLOYMENT-WORKFLOW-RUNBOOK.md)
+| File | Purpose |
+| --- | --- |
+| `index.html` | Home page |
+| `about.html` | About page |
+| `index.css` | Shared theme, plus home page styles |
+| `about.css` | About page layout |
+| `portfolio.js` | Home page animations and link effects |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
-This repository is connected to a custom GitHub webhook that triggers automatic deployments to a live server using a secure shell script. This document outlines the architecture, issues encountered during setup, and the implemented solutions.
+## Preview locally
 
----
-
-## 📦 Deployment Workflow Overview
-
-1. A commit is pushed to the `main` branch on GitHub.
-2. GitHub triggers a webhook pointing to:
-
-3. `deploy.php` executes `pull-carlos.sh` via `shell_exec()`.
-4. The bash script securely connects via SSH using a deploy key, fetches new commits, resets the live code, and logs the deployment.
-
----
-
-## 🛠 File Structure
-
----
-
-## ⚙️ Key Files & Their Purpose
-
-| File             | Description                                      |
-| ---------------- | ------------------------------------------------ |
-| `deploy.php`     | Webhook handler that triggers the shell script   |
-| `pull-carlos.sh` | Pulls the latest Git changes securely via SSH    |
-| `deploy.log`     | Records deploy timestamps, commit hashes, errors |
-
----
-
-## 🧠 Common Issues & How They Were Resolved
-
-| Issue                         | Cause                                         | Fix                                                                 |
-| ----------------------------- | --------------------------------------------- | ------------------------------------------------------------------- |
-| Webhook not triggering script | Wrong webhook path or file missing            | Created `deploy.php` in the correct `webhook/` directory            |
-| 404 Not Found                 | Nginx couldn't route to `/webhook/deploy.php` | Ensured `root` was `/var/www/carlosachavez` and fixed file path     |
-| 502 Bad Gateway               | PHP-FPM socket mismatch                       | Set `fastcgi_pass` to `/run/php/php7.4-fpm.sock` in Nginx config    |
-| SSH permission denied         | Git tried using `/var/www/.ssh`               | Set `GIT_SSH_COMMAND` inside `pull-carlos.sh` with correct key path |
-| Deploy script not found       | Wrong path in `shell_exec()`                  | Corrected the full path to `pull-carlos.sh`                         |
-| Deploy log missing            | File didn’t exist or wrong permissions        | Created it manually and set ownership to `www-data`                 |
-
----
-
-## ✅ Nginx PHP Block (Final Working Version)
-
-```nginx
-location ~ \.php$ {
-    include snippets/fastcgi-php.conf;
-    fastcgi_pass unix:/run/php/php7.4-fpm.sock;
-    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-}
+```bash
+python3 -m http.server 8000
 ```
+
+Then open <http://localhost:8000>.
+
+Keep links between pages relative (`about.html`, not `/about.html`), so they work both on the custom domain and at `hamandatorres.github.io/portfolio_website/`.
+
+## Deployment
+
+The site is hosted on GitHub Pages, published from the root of the `main` branch. Merging to `main` publishes it, usually within a few minutes.
+
+1. Create a branch from `main`.
+2. Make and preview your changes, then open a pull request into `main`.
+3. Merge, then check the live site.
+
+To undo a bad deploy, revert its pull request on GitHub and merge the revert.
+
+## Custom domain
+
+`carlosachavez.com` is registered with Epik. DNS records for GitHub Pages:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `hamandatorres.github.io` |
+
+Saving the domain under **Settings → Pages** adds a `CNAME` file to `main`. Don't delete it. See [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
