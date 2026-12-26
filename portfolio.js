@@ -38,46 +38,6 @@ function addLinkLoadingStates() {
 	});
 }
 
-// Responsive navigation for mobile (if you add a nav menu later)
-function createMobileMenu() {
-	// Create a simple mobile-friendly menu button
-	const header = document.querySelector(".intro-box");
-	const menuButton = document.createElement("button");
-	menuButton.innerHTML = "☰";
-	menuButton.className = "mobile-menu-btn";
-	menuButton.setAttribute("aria-label", "Toggle mobile menu");
-
-	// Style the button (inline for simplicity)
-	menuButton.style.cssText = `
-    display: none;
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: #333;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    font-size: 18px;
-    border-radius: 5px;
-    cursor: pointer;
-    z-index: 1000;
-  `;
-
-	// Show button on small screens
-	function toggleMobileButton() {
-		if (window.innerWidth <= 768) {
-			menuButton.style.display = "block";
-		} else {
-			menuButton.style.display = "none";
-		}
-	}
-
-	window.addEventListener("resize", toggleMobileButton);
-	toggleMobileButton(); // Initial check
-
-	document.body.appendChild(menuButton);
-}
-
 // Intersection Observer for scroll animations
 function addScrollAnimations() {
 	const observerOptions = {
@@ -157,52 +117,7 @@ function addLazyLoading() {
 		});
 	}
 }
-// Custom dropdown toggle functionality - FIXED VERSION
-function initializeStoryToggle() {
-	const toggleButton = document.getElementById("storyToggle");
-	const storyContent = document.getElementById("storyContent");
-	const toggleIcon = toggleButton.querySelector(".toggle-icon");
 
-	if (!toggleButton || !storyContent) return;
-
-	toggleButton.addEventListener("click", function () {
-		const isExpanded = this.getAttribute("aria-expanded") === "true";
-		const newState = !isExpanded;
-
-		// Update ARIA attributes
-		this.setAttribute("aria-expanded", newState);
-		storyContent.setAttribute("aria-hidden", !newState);
-
-		// Toggle content visibility with animation
-		if (newState) {
-			// Add padding first to measure correct height
-			storyContent.classList.add("open");
-			// Calculate total height including padding (2rem = 32px on each side = 64px total)
-			const totalHeight = storyContent.scrollHeight + 64; // Adding padding
-			storyContent.style.maxHeight = totalHeight + "px";
-			toggleIcon.textContent = "−";
-			toggleIcon.style.transform = "rotate(180deg)";
-		} else {
-			storyContent.style.maxHeight = "0";
-			// Remove padding class after animation
-			setTimeout(() => {
-				storyContent.classList.remove("open");
-			}, 400); // Match the CSS transition duration
-			toggleIcon.textContent = "+";
-			toggleIcon.style.transform = "rotate(0deg)";
-		}
-
-		// Smooth scroll to section when opening
-		if (newState) {
-			setTimeout(() => {
-				toggleButton.scrollIntoView({
-					behavior: "smooth",
-					block: "nearest",
-				});
-			}, 300);
-		}
-	});
-}
 // Responsive text sizing
 function adjustTextForViewport() {
 	const name = document.querySelector(".name");
@@ -241,11 +156,9 @@ function debounce(func, wait) {
 document.addEventListener("DOMContentLoaded", function () {
 	addSmoothScrolling();
 	addLinkLoadingStates();
-	createMobileMenu();
 	addScrollAnimations();
 	addFormValidation();
 	addLazyLoading();
-	initializeStoryToggle(); // Updated function name
 	adjustTextForViewport();
 
 	console.log("🚀 Portfolio website enhanced with responsive JavaScript!");
