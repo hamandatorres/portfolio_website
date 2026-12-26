@@ -1,14 +1,13 @@
 # Portfolio website
 
-Carlos Chavez's personal portfolio. Plain HTML, CSS and JavaScript, with no build step.
+Carlos Chavez's personal portfolio. Plain HTML and CSS, with no build step.
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Home page |
 | `about.html` | About page |
-| `index.css` | Shared theme, plus home page styles |
-| `about.css` | About page layout |
-| `portfolio.js` | Home page animations and link effects |
+| `styles.css` | Styles for both pages, with light and dark colors |
+| `profile.jpg` | Profile photo |
 | `Carlos-Chavez-Resume.pdf` | Resume download, without a phone number because this repo is public |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
@@ -8,21 +8,31 @@
 			name="description"
 			content="About Carlos A. Chavez - from delivery driver to general manager, fluent in English and Spanish"
 		/>
-		<!-- Shared site theme first, then About page layout -->
-		<link rel="stylesheet" href="index.css" />
-		<link rel="stylesheet" href="about.css" />
+		<link rel="stylesheet" href="styles.css" />
 	</head>
 	<body>
-		<header class="about-header">
-			<nav class="about-nav" aria-label="Main">
-				<a href="index.html">Home</a>
-				<a href="about.html" aria-current="page">About</a>
-			</nav>
-			<h1 class="name">About Me</h1>
+		<a href="#main" class="skip-link">Skip to main content</a>
+
+		<header class="site-header">
+			<img
+				src="profile.jpg"
+				alt="Portrait of Carlos Chavez"
+				class="photo"
+				width="800"
+				height="800"
+			/>
+			<div>
+				<h1>About Me</h1>
+				<nav aria-label="Main">
+					<a href="index.html">Home</a>
+					<a href="about.html" aria-current="page">About</a>
+					<a href="index.html#contact">Contact</a>
+				</nav>
+			</div>
 		</header>
 
-		<main>
-			<section class="bio-box">
+		<main id="main" tabindex="-1" class="about">
+			<section>
 				<h2>Where I Started</h2>
 				<p>
 					I arrived in the U.S. at age 10 with my sister, speaking no English.
@@ -32,7 +42,7 @@
 				</p>
 			</section>
 
-			<section class="bio-box">
+			<section>
 				<h2>From Driver to General Manager</h2>
 				<p>
 					I started in food service as a Pizza Hut delivery driver and quickly
@@ -43,9 +53,9 @@
 				</p>
 			</section>
 
-			<section class="bio-box">
+			<section>
 				<h2>What I Bring</h2>
-				<ul class="strengths">
+				<ul class="details" role="list">
 					<li><strong>Safe driving:</strong> a clean driving record</li>
 					<li><strong>Two languages:</strong> fluent in English and Spanish</li>
 					<li>
@@ -58,7 +68,7 @@
 				</ul>
 			</section>
 
-			<section class="bio-box">
+			<section>
 				<h2>Comfortable with Technology</h2>
 				<p>
 					In 2021, I trained in web development through Dev Mountain's
@@ -67,7 +77,7 @@
 				</p>
 			</section>
 
-			<section class="bio-box">
+			<section>
 				<h2>Outside of Work</h2>
 				<p>
 					When I'm not working, you'll find me watching movies, gaming, reading

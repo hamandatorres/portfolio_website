@@ -1,0 +1,244 @@
+:root {
+	color-scheme: light dark;
+	--bg: #fbfbfa;
+	--text: #1f1f1e;
+	--muted: #53524e;
+	--line: #e3e2de;
+	--link: #1a5286;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #161616;
+		--text: #ececea;
+		--muted: #b4b3ae;
+		--line: #30302e;
+		--link: #9cc8ef;
+	}
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	max-width: 50rem;
+	margin: 0 auto;
+	padding: 2.5rem 1.25rem 1.5rem;
+	background: var(--bg);
+	color: var(--text);
+	overflow-wrap: break-word;
+	font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+	color: var(--link);
+	overflow-wrap: anywhere;
+	text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+	outline: 3px solid var(--link);
+	outline-offset: 3px;
+}
+
+main:focus {
+	outline: none;
+}
+
+/* Hidden until reached with the Tab key */
+.skip-link {
+	position: absolute;
+	top: -10rem;
+	left: 1.25rem;
+	padding: 0.75rem 1rem;
+	background: var(--bg);
+	color: var(--text);
+}
+
+.skip-link:focus {
+	top: 0.5rem;
+}
+
+/* Header */
+.site-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+}
+
+/* Moves below the photo when enlarged text needs the room */
+.site-header > div {
+	flex: 1 1 10rem;
+	min-width: 0;
+}
+
+.photo {
+	display: block;
+	width: 7rem;
+	height: 7rem;
+	object-fit: cover;
+}
+
+h1 {
+	font-size: 1.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.25rem;
+}
+
+/* Tall enough to tap easily */
+nav a,
+.download,
+#contact a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+}
+
+nav a[aria-current="page"] {
+	color: var(--text);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* Sections */
+section {
+	margin-top: 1.75rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+
+h2 {
+	margin-bottom: 0.5rem;
+	font-size: 1.2rem;
+	font-weight: 600;
+}
+
+h3 {
+	margin: 1.5rem 0 0.6rem;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+ul {
+	list-style: none;
+}
+
+/* Resume */
+.section-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0 1rem;
+}
+
+/* Title and dates share a line; everything else runs full width */
+.job {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: 1.25rem;
+}
+
+.job + .job {
+	margin-top: 1rem;
+}
+
+.job > * {
+	grid-column: 1 / -1;
+}
+
+.job h4 {
+	grid-area: 1 / 1;
+}
+
+.job-dates {
+	grid-area: 1 / 2;
+	color: var(--muted);
+}
+
+.job h4 {
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.job-place {
+	color: var(--muted);
+}
+
+.job ul {
+	margin-top: 0.25rem;
+	padding-left: 1.1rem;
+	list-style: disc;
+}
+
+.job li::marker {
+	color: var(--muted);
+}
+
+.details strong {
+	font-weight: 600;
+}
+
+#contact li + li {
+	margin-top: 0;
+}
+
+.details li + li {
+	margin-top: 0.25rem;
+}
+
+/* About page: plain text sections without divider lines */
+.about section {
+	margin-top: 1.5rem;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.about section:first-child {
+	margin-top: 1.75rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+
+footer {
+	margin-top: 2rem;
+	color: var(--muted);
+}
+
+@media (max-width: 520px) {
+	body {
+		padding-top: 1.5rem;
+	}
+
+	.photo {
+		width: 5.5rem;
+		height: 5.5rem;
+	}
+
+	h1 {
+		font-size: 1.5rem;
+	}
+
+	.job {
+		display: block;
+	}
+}
+
+@media print {
+	.skip-link,
+	nav,
+	.download {
+		display: none;
+	}
+}
