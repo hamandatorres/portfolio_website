@@ -58,7 +58,7 @@ function addScrollAnimations() {
 
 	// Observe all main sections
 	const sections = document.querySelectorAll(
-		".bio-box, .projects-box, .contact-box"
+		".bio-box, .contact-box"
 	);
 	sections.forEach((section) => {
 		section.style.opacity = "0";
