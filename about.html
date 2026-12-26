@@ -11,6 +11,8 @@
 		<link rel="stylesheet" href="styles.css" />
 	</head>
 	<body>
+		<a href="#main" class="skip-link">Skip to main content</a>
+
 		<header class="site-header">
 			<img
 				src="profile.jpg"
@@ -29,7 +31,7 @@
 			</div>
 		</header>
 
-		<main class="about">
+		<main id="main" tabindex="-1" class="about">
 			<section>
 				<h2>Where I Started</h2>
 				<p>
@@ -53,7 +55,7 @@
 
 			<section>
 				<h2>What I Bring</h2>
-				<ul class="details">
+				<ul class="details" role="list">
 					<li><strong>Safe driving:</strong> a clean driving record</li>
 					<li><strong>Two languages:</strong> fluent in English and Spanish</li>
 					<li>

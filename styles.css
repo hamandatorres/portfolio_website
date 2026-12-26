@@ -2,18 +2,18 @@
 	color-scheme: light dark;
 	--bg: #fbfbfa;
 	--text: #1f1f1e;
-	--muted: #63625e;
+	--muted: #53524e;
 	--line: #e3e2de;
-	--link: #1f5f99;
+	--link: #1a5286;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
 		--bg: #161616;
 		--text: #ececea;
-		--muted: #a3a29d;
+		--muted: #b4b3ae;
 		--line: #30302e;
-		--link: #8dbde8;
+		--link: #9cc8ef;
 	}
 }
 
@@ -29,24 +29,51 @@ body {
 	padding: 2.5rem 1.25rem 1.5rem;
 	background: var(--bg);
 	color: var(--text);
+	overflow-wrap: break-word;
 	font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 a {
 	color: var(--link);
+	overflow-wrap: anywhere;
 	text-underline-offset: 0.2em;
 }
 
 a:focus-visible {
-	outline: 2px solid var(--link);
+	outline: 3px solid var(--link);
 	outline-offset: 3px;
+}
+
+main:focus {
+	outline: none;
+}
+
+/* Hidden until reached with the Tab key */
+.skip-link {
+	position: absolute;
+	top: -10rem;
+	left: 1.25rem;
+	padding: 0.75rem 1rem;
+	background: var(--bg);
+	color: var(--text);
+}
+
+.skip-link:focus {
+	top: 0.5rem;
 }
 
 /* Header */
 .site-header {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 1.25rem;
+	gap: 0.75rem 1.25rem;
+}
+
+/* Moves below the photo when enlarged text needs the room */
+.site-header > div {
+	flex: 1 1 10rem;
+	min-width: 0;
 }
 
 .photo {
@@ -65,20 +92,23 @@ h1 {
 
 nav {
 	display: flex;
-	gap: 1.25rem;
-	margin-top: 0.25rem;
+	flex-wrap: wrap;
+	gap: 0 1.25rem;
 }
 
-nav a {
-	padding: 0.35rem 0;
-	color: var(--muted);
-	text-decoration: none;
+/* Tall enough to tap easily */
+nav a,
+.download,
+#contact a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
 }
 
-nav a:hover,
 nav a[aria-current="page"] {
 	color: var(--text);
-	text-decoration: underline;
+	font-weight: 600;
+	text-decoration: none;
 }
 
 /* Sections */
@@ -107,14 +137,16 @@ ul {
 /* Resume */
 .section-heading {
 	display: flex;
-	align-items: baseline;
+	flex-wrap: wrap;
+	align-items: center;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: 0 1rem;
 }
 
+/* Title and dates share a line; everything else runs full width */
 .job {
 	display: grid;
-	grid-template-columns: 9.5rem 1fr;
+	grid-template-columns: 1fr auto;
 	column-gap: 1.25rem;
 }
 
@@ -122,11 +154,17 @@ ul {
 	margin-top: 1rem;
 }
 
+.job > * {
+	grid-column: 1 / -1;
+}
+
+.job h4 {
+	grid-area: 1 / 1;
+}
+
 .job-dates {
-	white-space: nowrap;
+	grid-area: 1 / 2;
 	color: var(--muted);
-	font-size: 0.875rem;
-	line-height: 1.771; /* lines up with the job title */
 }
 
 .job h4 {
@@ -152,6 +190,10 @@ ul {
 	font-weight: 600;
 }
 
+#contact li + li {
+	margin-top: 0;
+}
+
 .details li + li {
 	margin-top: 0.25rem;
 }
@@ -172,24 +214,6 @@ ul {
 footer {
 	margin-top: 2rem;
 	color: var(--muted);
-	font-size: 0.875rem;
-}
-
-/* Slightly smaller text where there is room for longer lines */
-@media (min-width: 720px) {
-	body {
-		font-size: 0.9375rem;
-		line-height: 1.5;
-	}
-
-	.job h4,
-	h3 {
-		font-size: 0.9375rem;
-	}
-
-	.job-dates {
-		line-height: 1.607;
-	}
 }
 
 @media (max-width: 520px) {
@@ -207,11 +231,12 @@ footer {
 	}
 
 	.job {
-		grid-template-columns: 1fr;
+		display: block;
 	}
 }
 
 @media print {
+	.skip-link,
 	nav,
 	.download {
 		display: none;
